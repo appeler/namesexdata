@@ -1,0 +1,15 @@
+url: https://appeler.github.io/namesexdata/
+template:
+  bootstrap: 5
+navbar:
+  structure:
+    left: [reference, sources, news]
+  components:
+    sources:
+      text: Source guide
+      href: sources.html
+reference:
+- title: First-name counts
+  contents: name_sex_counts
+- title: Historical datasets
+  contents: [brazilian_pols, indian_pols]

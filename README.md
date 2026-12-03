@@ -11,10 +11,12 @@ before calculating shares.
 | Swedish Election Authority (Valmyndigheten) | 5,357 | 198,542 candidate-list entries across three types of election in 2010. |
 | Indian rolls, via Naampy | 40,581 | 475,541,789 female- and male-labeled registration records in the published common-name lookup. |
 
-Download the [compressed UTF-8 CSV](release/name_sex_counts.csv.gz) or
-[Parquet file](release/name_sex_counts.parquet). The [source cards and
-dictionary](release/README.md) describe the units, missing values, matching
+Download the [compressed UTF-8 CSV](https://raw.githubusercontent.com/appeler/namesexdata/c551021ad111886784bffe595f641f8ef399ff1d/release/name_sex_counts.csv.gz) or
+[Parquet file](https://raw.githubusercontent.com/appeler/namesexdata/c551021ad111886784bffe595f641f8ef399ff1d/release/name_sex_counts.parquet). The [source cards and
+dictionary](https://appeler.github.io/namesexdata/sources.html) describe the units, missing values, matching
 rules, source terms and rebuild command. Cite the version and commit you use.
+
+For the Brazilian lookup and spelling model, see the [namesex reference](https://appeler.github.io/namesex/reference/).
 
 ## A worked example
 

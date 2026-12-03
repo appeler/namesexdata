@@ -6,7 +6,7 @@ Authors@R: c(person("Gaurav", "Sood", email = "gsood07@gmail.com", role = c("aut
 Description: Source-specific first-name counts for Brazilian and Swedish
     candidates and Indian electoral-roll registrations. Includes historical
     tables used by 'namesex'.
-URL: https://github.com/appeler/namesexdata
+URL: https://appeler.github.io/namesexdata/, https://github.com/appeler/namesexdata
 BugReports: https://github.com/appeler/namesexdata/issues
 Depends:
     R (>= 3.5.0)

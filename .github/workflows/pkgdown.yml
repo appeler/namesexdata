@@ -1,0 +1,14 @@
+name: pkgdown
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+jobs:
+  pkgdown:
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: gojiplus/r-canon/.github/workflows/reusable-pkgdown.yml@v2

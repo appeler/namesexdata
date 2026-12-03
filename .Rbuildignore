@@ -1,8 +1,10 @@
 ^.*\.Rproj$
 ^\.Rproj\.user$
 ^dev$
-^cran_comments.md$
+^cran-comments.md$
 ^data-raw$
 ^\.codespellrc$
 ^\.github$
 ^release$
+^_pkgdown\.yml$
+^docs$
