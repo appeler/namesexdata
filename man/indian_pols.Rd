@@ -4,7 +4,9 @@
 \name{indian_pols}
 \alias{indian_pols}
 \title{Indian Politician Dataset}
-\format{A data frame with observations and 4 variables}
+\format{
+A data frame with 86,051 rows and two columns, politician_name and gender.
+}
 \source{
 MyNeta,
   \url{http://www.myneta.info/}
@@ -13,10 +15,10 @@ MyNeta,
 indian_pols
 }
 \description{
-A data set containing the names of Indian politicians.
+Legacy MyNeta table deduplicated by full-name string. The upstream
+pipeline labels candidates from membership in its list of women.
 }
 \author{
 Gaurav Sood
 }
 \keyword{datasets}
-

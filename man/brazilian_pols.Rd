@@ -4,7 +4,9 @@
 \name{brazilian_pols}
 \alias{brazilian_pols}
 \title{Brazilian Politician Dataset}
-\format{A data frame with 76542 observations and 8 variables}
+\format{
+A data frame with 76542 observations and 8 variables
+}
 \source{
 Brazilian Election Data,
   \url{http://www.tse.jus.br/hotSites/pesquisas-eleitorais/candidatos.html}
@@ -21,4 +23,3 @@ municipal elections.
 Luke Sonnet
 }
 \keyword{datasets}
-

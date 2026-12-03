@@ -1,15 +1,8 @@
-citHeader("To cite package 'namesexdata' in publications use:")
-     
-year <- sub(".*(2[[:digit:]]{3})-.*", "\\1", meta$Date, perl = TRUE)
-vers <- paste("R package version", meta$Version)
- 
-citEntry(entry="Manual",
-		  title = "namesexdata: DataPredict sex of person based on first name",
-		  author = personList(as.person("Gaurav Sood"), as.person("Luke Sonnet")),
-		  year = year,
-		  note = vers,
-		  textVersion =
-		  paste("Gaurav Sood and Luke Sonnet (",
-				year,
-				"). namesexdata: Predict sex of person based on first name. ",
-				vers, ".", sep=""))
+bibentry(
+  bibtype = "Manual",
+  title = "namesexdata: First Names and Recorded Sex in Electoral Data",
+  author = c(person("Gaurav", "Sood"), person("Luke", "Sonnet")),
+  year = "2026",
+  note = paste("Data version", meta$Version),
+  url = "https://github.com/appeler/namesexdata"
+)

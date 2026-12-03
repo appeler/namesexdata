@@ -1,26 +1,47 @@
-## International Name Sex Data
-[![Build Status](https://travis-ci.org/appeler/namesexdata.svg?branch=master)](https://travis-ci.org/appeler/namesexdata)
-[![Appveyor Build status](https://ci.appveyor.com/api/projects/status/pxxj91y3ngw42wt2?svg=true)](https://ci.appveyor.com/project/appeler/namesexdata)
-[![CRAN_Status_Badge](http://www.r-pkg.org/badges/version/namesexdata)](http://cran.r-project.org/package=namesexdata)
-![](http://cranlogs.r-pkg.org/badges/grand-total/namesexdata)
+# namesexdata
 
-The datasets in this package support the [namesex](https://github.com/soodoku/namesex) package. The [namesex](https://github.com/soodoku/namesex) package provides validated ML models to estimate sex of the person based on first name using the data in this package.  
+Observed first-name counts in Brazilian and Swedish election candidate records
+and Indian electoral-roll registration records. The three sources cover
+different populations. Select the source and, for candidates, the election
+before calculating shares.
 
-### The package contains the following datasets:
+| Source | Rows | What the counts cover |
+| --- | ---: | --- |
+| Brazilian Superior Electoral Court (TSE) | 165,794 | 1,758,374 candidate records across nine elections, 1998–2014. Sex was unrecognized or missing on 545 records. |
+| Swedish Election Authority (Valmyndigheten) | 5,357 | 198,542 candidate-list entries across three types of election in 2010. |
+| Indian rolls, via Naampy | 40,581 | 475,541,789 female- and male-labeled registration records in the published common-name lookup. |
 
-* [Indian Politician Data](https://github.com/soodoku/indian-politician-bios)  
-* [Brazilian Politician Data](https://github.com/lukesonnet/brazilNames)
-* [Swedish Politician Data](https://github.com/soodoku/namesexdata/tree/master/data-raw/se)
-* [Indian Names Google Photo and Clarifai Data](https://github.com/soodoku/clarifai_gender)
+Download the [compressed UTF-8 CSV](release/name_sex_counts.csv.gz) or
+[Parquet file](release/name_sex_counts.parquet). The [source cards and
+dictionary](release/README.md) describe the units, missing values, matching
+rules, source terms and rebuild command. Cite the version and commit you use.
 
-### Installation
+## A worked example
 
-To get the current development version from GitHub:
+For the exact released spelling `priya`, the Indian lookup contains 41,097
+female and 544 male registration records. The female share among those
+41,641 records is 98.69%. The source draws on electoral rolls from 31 states
+and union territories and uses the first word of a multiword name. A person
+listed as “Anita Priya” would count under `anita`. The number of people in
+India called Priya is unknown from these data. Naampy omits third-gender
+counts from its public lookup, so the all-label total is also unknown.
 
 ```r
-# install.packages("devtools")
-devtools::install_github("appeler/namesexdata")
+# From a checkout: R CMD INSTALL .
+d <- namesexdata::name_sex_counts
+priya <- subset(d, source == "naampy_rolls" & first_name == "priya")
+priya[c("female", "male", "female_male_total", "unknown", "total")]
+#   female male female_male_total unknown total
+#    41097  544             41641      NA    NA
+with(priya, female / female_male_total)
 ```
+
+## Other R datasets
+
+`brazilian_pols` pools elections and includes historical spelling recodes used
+by `namesex`. `indian_pols` is a separate MyNeta full-name dataset. It
+deduplicates name strings and derives sex labels from a list of women. It
+contributes no rows to the electoral-roll lookup.
 
 ### Privacy
 
@@ -28,7 +49,7 @@ The raw Brazilian candidate files in `data-raw/br/data/rawData/` are archived
 TSE (Tribunal Superior Eleitoral) exports. Their direct identifiers — CPF,
 título eleitoral, and e-mail — have been blanked, here and throughout the
 repository's history. The package uses only first name and sex; the blanked
-columns were never read, and the shipped datasets are unchanged. To request
+columns were never read, and the historical Brazilian lookup uses aggregate counts. To request
 removal of other personal data, open an issue or e-mail the maintainer listed
 in `DESCRIPTION`.
 

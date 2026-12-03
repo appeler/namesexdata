@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "data_version": "0.2.0",
+  "row_count": 211732,
+  "source_snapshot_sha256": {
+    "BR": "1833cf0a2ea2d081ac14b1752355faa43e5d0474da8f3ec0122a9a9455feb90c",
+    "SE": "1ca9c3008bad7da1565d6f6f493fffc2bf67c1d7a377adfa0b760c562474f873",
+    "IN": "bbf67a2d468eac870bc9264704db6afb4ccfb6c4b28c6a1ca60c274038f11cc9"
+  },
+  "naampy_revision": "72d5ec16d3ede38e3627504a108b69ffd114c813",
+  "pyarrow_version": "23.0.1",
+  "files": {
+    "name_sex_counts.csv.gz": "40a66e4cfada9ef298b80c82ead8bf4521eda5ab2d6228e9a5cc5dbacb023d82",
+    "name_sex_counts.parquet": "eed636cd319aa6e61d2ab1618f022316f54ea6607835cd1f8d6e000b92d468bf",
+    "name_sex_counts.rda": "78391a9ac56e5fa32ece35a286278629ac6480435b71a2917480ff5b2603e9ac"
+  }
+}
