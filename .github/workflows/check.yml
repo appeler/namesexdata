@@ -1,0 +1,17 @@
+name: Package and data checks
+on:
+  push:
+    branches: [master]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  package:
+    uses: gojiplus/r-canon/.github/workflows/reusable-check.yml@v2
+  data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 data-raw/release/verify_files.py

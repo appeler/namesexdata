@@ -26,6 +26,31 @@ and sum counts across colliding spellings. Sum counts before taking a share.
 An unmatched name has no published observation. In CSV a blank numeric field
 denotes missing. Read name fields as literal UTF-8 text.
 
+For example, the 2010 Swedish file has 119 female entries for `Ann-Sofie`
+and one for `Ann-sofie`. Joining a single input row to the spelling table
+on `ann-sofie` would return it twice. The following base R example makes
+one row per key first. `match()` then preserves the order and length of the
+input, including repeated and unmatched keys.
+
+```r
+se <- subset(namesexdata::name_sex_counts, source == "val_candidate_lists" &
+             election_year == 2010L)
+counts <- aggregate(cbind(female, male, female_male_total) ~ name_key, se, sum)
+keys <- c("ann-sofie", "dag", "ann-sofie", "absent-example")
+rows <- counts[match(keys, counts$name_key), ]
+data.frame(name_key = keys, female = rows$female, male = rows$male)
+#          name_key female male
+#         ann-sofie    120    0
+#               dag      0  197
+#         ann-sofie    120    0
+#    absent-example     NA   NA
+```
+
+Across the Swedish file, 31 keys each have two recorded spellings. In Brazil,
+50 name-and-election rows have only unknown labels. For example, the 1998
+row for `OSMARIANA` has one candidate and zero female or male labels. The
+female share for that row is undefined.
+
 ## Brazil
 
 Tribunal Superior Eleitoral candidate exports for elections every two years
@@ -66,6 +91,10 @@ reconciled the female and male counts for all 40,581 released names.
 [Dataverse source](https://doi.org/10.7910/DVN/WZGJBM) · [Pinned lookup and manifest](https://huggingface.co/gojiberries/naampy/tree/72d5ec16d3ede38e3627504a108b69ffd114c813)
 
 ## Rebuilding and citing
+
+To verify existing files from the repository root, run
+`python3 data-raw/release/verify_files.py`. It checks the SHA-256 digest
+of each download and the R dataset against this version's manifest.
 
 From the repository root run `python3 data-raw/release/build_counts.py`.
 The build uses Python 3.10 or later, PyArrow (tested with 23.0.1), curl and
